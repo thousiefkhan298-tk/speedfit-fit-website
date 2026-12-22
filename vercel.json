@@ -1,1 +1,33 @@
-{"cleanUrls":true,"trailingSlash":false,"buildCommand":"node build-enquiry.mjs","outputDirectory":"dist","installCommand":"node --version"}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "node build-enquiry.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "node --version",
+  "rewrites": [
+    {
+      "source": "/speedfit-logo-check",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/speedfit-logo-check",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
