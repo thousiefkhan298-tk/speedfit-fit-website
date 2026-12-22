@@ -12,12 +12,10 @@ return home;
 }
 async function build(){
 const home=addEnquiryLinks(await readFile('index.html','utf8')).replace('<head>', '<head>\n<meta name="google-site-verification" content="lIFTsmSSdM-NWTrGU37ONtsRRUns_ekniUn8GPPekSc" />');
-const assets=['blog','llms.txt','robots.txt','sitemap.xml','women-poster.jpg','women-video.mp4','SpeedFit.gif'];
+const assets=['blog','llms.txt','robots.txt','sitemap.xml','women-poster.jpg','women-video.mp4','assets'];
 await mkdir('dist/enquiry',{recursive:true});
 for(const asset of assets){await stat(asset);await cp(asset,'dist/'+asset,{recursive:true});}
-const logo = await readFile('SpeedFit.gif', 'base64');
-if (!home.includes('src="/SpeedFit.gif"')) throw new Error('Missing homepage animation');
-await writeFile('dist/index.html', home.replace('src="/SpeedFit.gif"', `src="data:image/gif;base64,${logo}"`));
+await writeFile('dist/index.html', home);
 await cp('dist/index.html', 'dist/speedfit-logo-check.html');
 await cp('enquiry/page.html','dist/enquiry/index.html');
 await cp('enquiry/form.js','dist/enquiry/form.js');
