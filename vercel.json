@@ -4,12 +4,6 @@
   "buildCommand": "node build-enquiry.mjs",
   "outputDirectory": "dist",
   "installCommand": "node --version",
-  "rewrites": [
-    {
-      "source": "/speedfit-logo-check",
-      "destination": "/"
-    }
-  ],
   "headers": [
     {
       "source": "/",

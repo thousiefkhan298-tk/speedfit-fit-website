@@ -18,6 +18,7 @@ for(const asset of assets){await stat(asset);await cp(asset,'dist/'+asset,{recur
 const logo = await readFile('SpeedFit.gif', 'base64');
 if (!home.includes('src="/SpeedFit.gif"')) throw new Error('Missing homepage animation');
 await writeFile('dist/index.html', home.replace('src="/SpeedFit.gif"', `src="data:image/gif;base64,${logo}"`));
+await cp('dist/index.html', 'dist/speedfit-logo-check.html');
 await cp('enquiry/page.html','dist/enquiry/index.html');
 await cp('enquiry/form.js','dist/enquiry/form.js');
 if(home.includes('/src/index.tsx')||!home.includes('href="/enquiry"'))throw new Error('Wrong website source');
