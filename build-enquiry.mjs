@@ -12,7 +12,7 @@ return home;
 }
 async function build(){
 const home=addEnquiryLinks(await readFile('index.html','utf8')).replace('<head>', '<head>\n<meta name="google-site-verification" content="lIFTsmSSdM-NWTrGU37ONtsRRUns_ekniUn8GPPekSc" />');
-const assets=['blog','llms.txt','robots.txt','sitemap.xml','women-poster.jpg','women-video.mp4'];
+const assets=['blog','llms.txt','robots.txt','sitemap.xml','women-poster.jpg','women-video.mp4','SpeedFit.gif'];
 await mkdir('dist/enquiry',{recursive:true});
 for(const asset of assets){await stat(asset);await cp(asset,'dist/'+asset,{recursive:true});}
 await writeFile('dist/index.html',home);
